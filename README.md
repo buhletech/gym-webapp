@@ -5,7 +5,7 @@ A gym/club website built with React (Vite) on the frontend and an Express backen
 https://gym-webapp-sfvb.onrender.com/
 
 ## Status:
-The homepage, navigation, email subscription, Membership, class schedule, clubs, blog, login, and sign-up pages are built and are functional
+The homepage, navigation, email subscription, Membership, class schedule, clubs, blog, and sign-up pages are built and are functional, The login page is in progress
 
 ## Tech Stack
 - Frontend: React 19, Vite, Axios, React Toastify
