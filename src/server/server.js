@@ -1,10 +1,29 @@
 import cors from 'cors'
 import express from 'express'
 import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+const DATA_DIR = path.join(__dirname, 'data')
 
 const app = express()
 app.use(cors())
 app.use(express.json())
+
+const readDB = (fileName, fallback) => {
+    try {
+        return JSON.parse(fs.readFileSync(path.join(DATA_DIR, fileName), 'utf-8'))
+    } catch {
+        return fallback
+    }
+}
+
+const writeDB = (fileName, data) => {
+    fs.mkdirSync(DATA_DIR, { recursive: true })
+    fs.writeFileSync(path.join(DATA_DIR, fileName), JSON.stringify(data, null, 2))
+}
 
 const generateId = (items) => {
     const maxId = items.length > 0
@@ -20,9 +39,7 @@ app.post('/api/emails', (req, res) => {
         return res.status(400).json({ error: 'email missing' })
     }
 
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\emailDB.json';
-
-    const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    const data = readDB('emailDB.json', { emails: [] })
 
     const newEntry = {
         id: generateId(data.emails),
@@ -31,15 +48,13 @@ app.post('/api/emails', (req, res) => {
 
     data.emails = data.emails.concat(newEntry);
 
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+    writeDB('emailDB.json', data);
 
     res.status(200).send('ok');
 })
 
 app.get('/api/schedule', (req, res) => {
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\ClassScheduleDB.json';
-
-    const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    const data = readDB('ClassScheduleDB.json', { schedule: [] })
 
     res.json(data.schedule);
 })
@@ -51,9 +66,7 @@ app.post('/api/schedule', (req, res) => {
         return res.status(400).json({ error: 'day or class missing' })
     }
 
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\ClassScheduleDB.json';
-
-    const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    const data = readDB('ClassScheduleDB.json', { schedule: [] })
 
     const newEntry = {
         id: generateId(data.schedule),
@@ -67,18 +80,16 @@ app.post('/api/schedule', (req, res) => {
     }
     data.schedule = data.schedule.concat(newEntry)
 
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+    writeDB('ClassScheduleDB.json', data);
 
     res.status(200).json(newEntry);
 
 })
 
 app.get('/api/clubs', (req, res) => {
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\clubsDB.json';
+    const data = readDB('clubsDB.json', [])
 
-    const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-
-    res.json(data);
+    res.json(Array.isArray(data) ? data : data.clubs || []);
 })
 
 app.post('/api/newUsers', (req, res) => {
@@ -88,9 +99,7 @@ app.post('/api/newUsers', (req, res) => {
         return res.status(400).json({ error: 'first name, last name, contact number, or email missing' })
     }
 
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\newUsers.json';
-
-    const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    const data = readDB('newUsers.json', { newUsers: [] })
 
     const emailExists = data.newUsers.some(u => u.email === body.email)
     const idExists = data.newUsers.some(u => u.idNo === body.idNo)
@@ -115,7 +124,7 @@ app.post('/api/newUsers', (req, res) => {
 
     data.newUsers = data.newUsers.concat(newEntry)
 
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+    writeDB('newUsers.json', data);
 
     res.status(200).json(newEntry);
 })
@@ -127,8 +136,7 @@ app.post('/api/signin', (req, res) => {
         return res.status(400).json({ error: 'ID number or email missing' })
     }
 
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\newUsers.json'
-    const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'))
+    const data = readDB('newUsers.json', { newUsers: [] })
 
     const user = data.newUsers.find(u => u.idNo === body.idNo && u.email === body.email)
 

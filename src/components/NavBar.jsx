@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react";
+import './NavBar.css';
 
 const NavBar = () => {
     const [active, setActive] = useState(false);
@@ -19,7 +20,7 @@ const NavBar = () => {
                 <a href="/membership" >Membership</a>
                 <a href="/class-schedule">Class schedule</a>
                 <a href="/clubs">Clubs</a>
-                <a href="blog">Blog</a>
+                <a href="#blog">Blog</a>
 
                 <a href="/join-page" className="join-btn"><button>Join now</button></a>
                 <a href="/sign-in" className="sign-btn"><button>Already a member?</button></a>

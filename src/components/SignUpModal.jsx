@@ -1,7 +1,7 @@
 import {createPortal} from "react-dom";
+import './SignUpModal.css';
 import {useState} from "react";
 import axios from "axios";
-import {useParams} from "react-router-dom";
 
 const SignUpModal = ({isOpen, onClose}) =>{
     const [selectedClub, setSelectedClub] = useState('')
@@ -10,16 +10,6 @@ const SignUpModal = ({isOpen, onClose}) =>{
     const [selectedLastName, setSelectedLastName] = useState("");
     const [selectedContactNo, setSelectedContactNo] = useState("");
     const [selectedEmail, setSelectedEmail] = useState("");
-
-
-    const membershipCards = [
-        {id: 1, heading: "National Membership", description: "Access all 51 clubs nationwide for R1600pm. A membership designed for those who train wherever life takes them."},
-        {id: 2, heading: "Club Membership", description: "Stay connected to your training with exclusive access to a single club. Perfect for those who want a focused membership with club-specific perks"},
-        {id: 3, heading: "Student Membership", description: "This is your space to push limits, connect with others, and level up — because strong minds and strong bodies go hand in hand."},
-        {id: 4, heading: "Just Gym Membership", description: "Keep moving at a rate that empowers your body and suits your budget."},
-    ]
-    const {heading} = useParams();
-    const signUp = membershipCards.find(m => m.heading === heading);
 
     const handleClubChange = (event) => {
         setSelectedClub(event.target.value);
@@ -50,14 +40,14 @@ const SignUpModal = ({isOpen, onClose}) =>{
 
         const userObject = {
             club: selectedClub,
-            idNumber: selectedId,
+            idNo: selectedId,
             firstName: selectedName,
             lastName: selectedLastName,
-            mobile: selectedContactNo,
+            contactNo: selectedContactNo,
             email: selectedEmail
         }
 
-        axios.post('/api/users', userObject).then((response) => {
+        axios.post('http://localhost:3001/api/newUsers', userObject).then((response) => {
             console.log(response.data)
             onClose()
         })

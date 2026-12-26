@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import NavBar from "../components/NavBar.jsx";
 import Footer from "../components/Footer.jsx";
 import axios from "axios";
+import './ClassSchedule.css';
 
 const ClassSchedule = () => {
     const [classSchedule,setClassSchedule]= useState([
@@ -44,6 +45,8 @@ const ClassSchedule = () => {
 
             <main className="main-class-schedule">
                 <section className="class-schedule-header">
+                    <img src="/images/schedule-hero.jpg" alt="Runner on a treadmill"/>
+
                     <div className="main-class-schedule-content">
                         <h2>Class Schedules</h2>
 

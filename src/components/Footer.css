@@ -1,0 +1,138 @@
+/* ---- Footer ---- */
+.footer {
+  background: #050507;
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+
+.footer-container {
+  padding: 56px clamp(20px, 5vw, 56px) 0;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+}
+
+.grid-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grid-header svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--accent);
+  background: var(--accent);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.grid-header svg path {
+  fill: #0b0b0f;
+}
+
+.grid-header span {
+  font-family: var(--heading);
+  font-size: 34px;
+  letter-spacing: 0.1em;
+  color: var(--text-h);
+}
+
+.grid-header span::first-letter {
+  color: var(--accent);
+}
+
+.footer-header {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.footer-container ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-container ul a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-container ul a:hover {
+  color: var(--accent);
+}
+
+.grid-footer-container p {
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.stay-updated-email form {
+  display: flex;
+  gap: 10px;
+}
+
+.stay-updated-email input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: var(--text-h);
+  font-size: 14px;
+}
+
+.stay-updated-email input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.stay-updated-email input::placeholder {
+  color: #5f5f6e;
+}
+
+.stay-updated-email button {
+  border: none;
+  background: var(--accent);
+  color: #0b0b0f;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 18px;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.stay-updated-email button:hover {
+  background: var(--accent-hover);
+}
+
+.footer-reserved {
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #6b6b79;
+}
+
+@media (max-width: 640px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .stay-updated-email form {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,50 @@
+/* ---- Club page details ---- */
+.club-page-details-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.club-page-details-container main {
+  flex: 1;
+}
+
+.clubs-header-container {
+  padding: clamp(32px, 5vw, 48px) clamp(20px, 5vw, 56px) 0;
+}
+
+.clubs-header-content {
+  max-width: 720px;
+}
+
+.clubs-header p {
+  font-size: 18px;
+  color: var(--text);
+  line-height: 160%;
+  margin-bottom: 30px;
+}
+
+.club-detail-location {
+  display: flex;
+  gap: 12px 40px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding: 22px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+
+.club-find-us {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.club-find-location {
+  color: var(--text-h);
+  font-weight: 600;
+}

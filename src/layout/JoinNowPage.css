@@ -1,0 +1,76 @@
+/* ---- Join Now page ---- */
+.join-now-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.join-now-container main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  min-height: calc(100svh - 0px);
+  padding-top: 76px;
+}
+
+.join-now-img {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(245, 197, 24, 0.14), transparent 55%),
+    linear-gradient(160deg, #101015, #050507);
+  border-right: 1px solid var(--border);
+}
+
+.join-now-img::before {
+  content: '';
+  width: 280px;
+  height: 280px;
+  border: 2px solid var(--accent-border);
+  border-radius: 50%;
+  box-shadow: 0 0 90px rgba(245, 197, 24, 0.25) inset;
+  display: block;
+}
+
+.join-now-img::after {
+  content: 'GOTHAM';
+  font-family: var(--heading);
+  font-size: 160px;
+  letter-spacing: 0.06em;
+  color: rgba(245, 197, 24, 0.04);
+  position: absolute;
+  writing-mode: vertical-rl;
+  right: -20px;
+  white-space: nowrap;
+}
+
+.join-now-body {
+  padding: clamp(40px, 6vw, 80px);
+  max-width: 560px;
+}
+
+.join-now-header h3 {
+  font-size: 46px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.join-now-header p {
+  color: var(--text);
+  margin-bottom: 32px;
+}
+
+@media (max-width: 1024px) {
+  .join-now-container main {
+    grid-template-columns: 1fr;
+    padding-top: 120px;
+  }
+
+  .join-now-img {
+    min-height: 200px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}

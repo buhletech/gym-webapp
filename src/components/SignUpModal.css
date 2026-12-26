@@ -1,0 +1,60 @@
+/* ---- Sign up modal ---- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 7, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 92svh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  padding: 34px;
+}
+
+.modal-header {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+.modal-body-header p {
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.close-modal {
+  margin-top: 26px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border-radius: 60px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.close-modal:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

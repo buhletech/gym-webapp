@@ -1,0 +1,96 @@
+/* ---- Memberships (component used on Home & Membership pages) ---- */
+.memberships {
+  padding: clamp(32px, 5vw, 72px) clamp(20px, 5vw, 56px);
+}
+
+.membership-header-container {
+  padding: clamp(20px, 4vw, 56px) clamp(20px, 5vw, 56px) 0;
+}
+
+.membership-header h3 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  color: var(--text-h);
+}
+
+.membership-header h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.membership-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.membership-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.membership-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow);
+}
+
+.membership-card-header {
+  margin-bottom: 14px;
+}
+
+.membership-card-header h3 {
+  font-size: 26px;
+  color: var(--accent);
+}
+
+.membership-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.membership-card-par {
+  color: var(--text);
+  font-size: 15px;
+  flex: 1;
+}
+
+.btn-signup {
+  border: none;
+  background: var(--accent);
+  color: #0b0b0f;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  border-radius: 60px;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-signup a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.btn-signup:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(245, 197, 24, 0.4);
+}

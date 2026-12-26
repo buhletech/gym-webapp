@@ -1,4 +1,5 @@
 import NavBar from "../components/NavBar.jsx";
+import './JoinNowPage.css';
 import Footer from "../components/Footer.jsx";
 import {useState} from "react";
 import axios from "axios";
@@ -70,6 +71,7 @@ const JoinNowPage = () => {
             setSelectedContactNo('')
             setSelectedEmail('')
             toast('User has been saved successfully!!')
+            navigate('/')
         })
     }
 

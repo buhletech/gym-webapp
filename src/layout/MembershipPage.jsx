@@ -1,4 +1,5 @@
 import NavBar from "../components/NavBar.jsx";
+import './MembershipPage.css';
 import Footer from "../components/Footer.jsx";
 import Memberships from "../components/Memberships.jsx";
 
@@ -10,6 +11,8 @@ const MembershipPage = () =>{
 
             <main className="membership-page">
                 <section className="main-membership-header">
+                    <img src="/images/membership-hero.jpg" alt="Runner on a treadmill"/>
+
                     <div className="main-membership-content">
                         <h2>Join The Movement</h2>
 

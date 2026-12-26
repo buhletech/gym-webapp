@@ -1,0 +1,10 @@
+/* ---- Membership page ---- */
+.member-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.member-container main {
+  flex: 1;
+}

@@ -1,4 +1,5 @@
 import NavBar from "../components/NavBar.jsx";
+import './HomePage.css';
 import 'react-local-toast/dist/bundle.css';
 import Footer from "../components/Footer.jsx";
 import Memberships from "../components/Memberships.jsx";
@@ -11,6 +12,10 @@ const HomePage = () => {
             <NavBar/>
 
             <main>
+                <section className="hero home-hero">
+                    <img src="/images/home-hero.jpg" alt="Weightlifter about to lift a barbell" className="hero-img"/>
+                </section>
+
                 <section className="clubs">
                     <div>
                         <div className="club-txt-center">

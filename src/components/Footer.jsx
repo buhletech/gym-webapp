@@ -1,4 +1,5 @@
 import {ToastContainer, toast} from "react-toastify";
+import './Footer.css';
 import {useState} from "react";
 import axios from 'axios';
 
@@ -52,7 +53,7 @@ const Footer = () => {
                             <li><a href="/membership">Membership</a></li>
                             <li><a href="/class-schedule">Class Schedule</a></li>
                             <li><a href="/clubs">Clubs</a></li>
-                            <li><a href="#blog">BLog</a></li>
+                            <li><a href="#blog">Blog</a></li>
                         </ul>
                     </div>
 
@@ -73,7 +74,7 @@ const Footer = () => {
 
                         <div className="stay-updated-email">
                             <form onSubmit={handleSubscription}>
-                                <input type="email" value={email} onChange={emailRef} placeholder="Enter your email"/>
+                                <input type="email" value={email} onChange={emailRef} placeholder="Enter your email" required/>
                                 <button>Subscribe</button>
                             </form>
 

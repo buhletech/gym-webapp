@@ -1,5 +1,12 @@
-{
-  "clubs": [
-    {"id":"1", "img":"", "club_location":"Newtown", "location":"355", "Newtown Junction, Carr St &, Miriam Makeba St, Newtown, Johannesburg"}
-  ]
-}
+[
+  {
+    "id": "1",
+    "club_location": "Newtown",
+    "location": "355, Newtown Junction, Carr St &, Miriam Makeba St, Newtown, Johannesburg"
+  },
+  {
+    "id": "2",
+    "club_location": "Bedfordview",
+    "location": "18 Fricker Rd, Bedfordview, Johannesburg"
+  }
+]

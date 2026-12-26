@@ -1,7 +1,7 @@
 
 import './App.css'
 import HomePage from "./layout/HomePage.jsx";
-import MembershipPage from "/src/layout/MembershipPage.jsx";
+import MembershipPage from "./layout/MembershipPage.jsx";
 import { Routes, Route } from 'react-router-dom';
 import ClassSchedule from "./layout/ClassSchedule.jsx";
 import ClubPageDetails from "./layout/ClubPageDetails.jsx";
@@ -15,9 +15,9 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/join-page" element={<JoinNowPage />} />
         <Route path="/membership" element={<MembershipPage />} />
-        <Route path="/class-schedule" element={< ClassSchedule />} />
+        <Route path="/class-schedule" element={<ClassSchedule />} />
         <Route path="/clubs" element={<ClubsPage />} />
-        <Route path="/clubs/:club_location" element={<ClubPageDetails />} />"
+        <Route path="/clubs/:club_location" element={<ClubPageDetails />} />
         <Route path="/sign-in" element={<SignInPage />} />
       </Routes>
   )

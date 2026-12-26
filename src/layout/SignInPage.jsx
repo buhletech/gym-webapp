@@ -1,5 +1,6 @@
 import { useState } from "react"
 import NavBar from "../components/NavBar.jsx"
+import './SignInPage.css'
 import { toast, ToastContainer } from "react-toastify"
 import Footer from "../components/Footer.jsx"
 import { useNavigate } from "react-router-dom"
@@ -31,7 +32,7 @@ const SignInPage = () => {
         }
 
         axios.post('http://localhost:3001/api/signin', userObject)
-            .then((res) => {
+            .then(() => {
                 toast("Sign in successful")
                 navigate('/')
             })

@@ -1,0 +1,95 @@
+/* ---- Clubs (Find A Club) page ---- */
+.clubs-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.clubs-container main {
+  flex: 1;
+}
+
+.clubs {
+  padding: clamp(32px, 5vw, 72px) clamp(20px, 5vw, 56px);
+}
+
+.clubs-header-container {
+  margin-bottom: 12px;
+}
+
+.clubs-header h3 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  color: var(--text-h);
+}
+
+.clubs-header h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.grid-club {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.clubs-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 28px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.clubs-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.club-location {
+  font-family: var(--heading);
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  color: var(--text-h);
+  line-height: 1;
+}
+
+.location {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.view-club-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #0b0b0f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 12px 22px;
+  border-radius: 60px;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.view-club-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(245, 197, 24, 0.4);
+}

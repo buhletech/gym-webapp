@@ -1,0 +1,158 @@
+/* ---- Navbar ---- */
+.nav_bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px clamp(20px, 4vw, 56px);
+  transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+  background: linear-gradient(180deg, rgba(6, 6, 9, 0.85), transparent);
+}
+
+.nav_bar.activated {
+  background: rgba(10, 10, 14, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.nav_bar_left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home_icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent);
+  border: 2px solid #0b0b0f;
+  text-decoration: none;
+}
+
+.home_icon svg {
+  width: 20px;
+  height: 20px;
+  fill: #0b0b0f;
+}
+
+.txt_home {
+  font-family: var(--heading);
+  font-size: 30px;
+  letter-spacing: 0.12em;
+  color: var(--text-h);
+  line-height: 1;
+}
+
+
+.nav_bar > nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.nav_bar nav > a:not(.join-btn):not(.sign-btn) {
+  position: relative;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 2px;
+  transition: color 0.25s ease;
+}
+
+.nav_bar nav > a:not(.join-btn):not(.sign-btn)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav_bar nav > a:not(.join-btn):not(.sign-btn):hover {
+  color: var(--text-h);
+}
+
+.nav_bar nav > a:not(.join-btn):not(.sign-btn):hover::after {
+  transform: scaleX(1);
+}
+
+.join-btn button,
+.sign-btn button {
+  border: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 12px 22px;
+  border-radius: 60px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.join-btn button {
+  background: var(--accent);
+  color: #0b0b0f;
+  box-shadow: 0 4px 18px rgba(245, 197, 24, 0.35);
+}
+
+.join-btn button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(245, 197, 24, 0.45);
+}
+
+.sign-btn button {
+  background: transparent;
+  color: var(--text-h);
+  border: 1px solid var(--border);
+}
+
+.sign-btn button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1024px) {
+  .nav_bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .nav_bar > nav {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav_bar > nav {
+    justify-content: flex-start;
+  }
+
+  .join-btn button,
+  .sign-btn button {
+    padding: 10px 16px;
+  }
+}

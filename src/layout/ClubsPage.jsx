@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
 import axios from "axios";
 import {Link} from "react-router-dom";
+import './ClubsPage.css';
 import NavBar from "../components/NavBar.jsx";
 import Footer from "../components/Footer.jsx";
 
@@ -21,6 +22,8 @@ const ClubsPage = () => {
 
             <main className="clubs-page">
                 <section className="main-clubs-header">
+                    <img src="/images/clubs-hero.jpg" alt="People running together"/>
+
                     <div className="main-clubs-content">
                         <h2>Find A Club</h2>
 
@@ -38,7 +41,8 @@ const ClubsPage = () => {
 
                     <div className="grid-club">
                         {clubs.map( (club) => {
-                            <div className="clubs-card" key={club.id}>
+                            return (
+                                <div className="clubs-card" key={club.id}>
                                 <div className="col-club col-club-location ">
                                     <div className="club-location">{club.club_location}</div>
                                 </div>
@@ -52,6 +56,7 @@ const ClubsPage = () => {
                                 </Link>
 
                             </div>
+                            )
                         })}
                     </div>
                 </section>

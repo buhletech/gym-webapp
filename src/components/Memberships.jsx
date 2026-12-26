@@ -1,4 +1,5 @@
 import SignUpModal from "../components/SignUpModal.jsx";
+import './Memberships.css';
 import {useState} from "react";
 import {Link} from "react-router-dom";
 
@@ -23,7 +24,8 @@ const Memberships = () => {
 
                     <div className="membership-grid">
                         {membershipCards.map((membership) => {
-                            <div className="membership-card" key={membership.id}>
+                            return (
+                                <div className="membership-card" key={membership.id}>
                                 <div className="membership-card-header">
                                     <h3>{membership.heading}</h3>
                                 </div>
@@ -31,10 +33,11 @@ const Memberships = () => {
                                 <div className="membership-card-content">
                                     <p className="membership-card-par">{membership.description}</p>
 
-                                    <button onClick={() => setShowSignUp(true)} className="btn-signup"><Link to={`/membership/sign-up/${membership.heading}`}>Sign Up Now</Link></button>
+                                    <button onClick={() => setShowSignUp(true)} className="btn-signup"><Link to={`/membership/sign-up/${membership.heading}`} onClick={(e) => e.preventDefault()}>Sign Up Now</Link></button>
                                     <SignUpModal isOpen={showSignUp} onClose={() => setShowSignUp(false)}/>
                                 </div>
                             </div>
+                            )
                         })}
                     </div>
                 </section>
