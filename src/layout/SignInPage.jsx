@@ -5,6 +5,8 @@ import Footer from "../components/Footer.jsx"
 import { useNavigate } from "react-router-dom"
 import axios from "axios"
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api'
+
 const SignInPage = () => {
     const [selectedId, setSelectedId] = useState("")
     const [selectedEmail, setSelectedEmail] = useState("")
@@ -30,7 +32,7 @@ const SignInPage = () => {
             email: selectedEmail
         }
 
-        axios.post('http://localhost:3001/api/signin', userObject)
+        axios.post(`${API_URL}/signin`, userObject)
             .then((res) => {
                 toast("Sign in successful")
                 navigate('/')

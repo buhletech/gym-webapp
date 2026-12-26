@@ -4,6 +4,8 @@ import {useState} from "react";
 import axios from "axios";
 import {toast, ToastContainer} from "react-toastify";
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api'
+
 const JoinNowPage = () => {
     const [selectedClub, setSelectedClub] = useState('');
     const [selectedName, setSelectedName] = useState("");
@@ -61,7 +63,7 @@ const JoinNowPage = () => {
             email: selectedEmail
         }
 
-        axios.post('http://localhost:3001/api/newUsers', submitObject).then(response => {
+        axios.post(`${API_URL}/newUsers`, submitObject).then(response => {
             setUsers(users.concat(response.data))
             setSelectedClub('')
             setSelectedName('')
