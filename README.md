@@ -2,8 +2,10 @@
 
 A gym/club website built with React (Vite) on the frontend and an Express backend, using a JSON file as a lightweight database for now.
 
-## Status In Progess:
-The homepage, navigation, and email subscription feature are functional. Membership, class schedule, clubs, blog, login, and sign-up pages are not yet built, see Roadmap.
+https://gym-webapp-sfvb.onrender.com/
+
+## Status:
+The homepage, navigation, email subscription, Membership, class schedule, clubs, blog, login, and sign-up pages are built and are functional
 
 ## Tech Stack
 - Frontend: React 19, Vite, Axios, React Toastify
@@ -23,15 +25,3 @@ The homepage, navigation, and email subscription feature are functional. Members
 
 Runs the Express API on http://localhost:3001.
 Both need to be running at the same time for the subscription form to work.
-
-## Roadmap
- - [] Membership page
- - [ ] Class schedule page
- - [ ] Clubs page
- - [ ] Blog page
- - [ ] Login page
- - [ ] Sign up page
- - [ ] Client-side routing (React Router) to wire up the navbar/footer links
- - [ ] Overall UI design pass (currently minimal/unstyled in places)
- - [ ] Move from JSON file storage to a proper database
-
