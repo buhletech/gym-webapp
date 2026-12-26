@@ -25,7 +25,7 @@ Runs the Express API on http://localhost:3001.
 Both need to be running at the same time for the subscription form to work.
 
 ## Roadmap
- - [ ] Membership page
+ - [-] Membership page
  - [ ] Class schedule page
  - [ ] Clubs page
  - [ ] Blog page
