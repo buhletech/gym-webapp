@@ -4,6 +4,8 @@ import Footer from "../components/Footer.jsx";
 import axios from "axios";
 import './ClassSchedule.css';
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api'
+
 const ClassSchedule = () => {
     const [classSchedule,setClassSchedule]= useState([
 
@@ -34,7 +36,7 @@ const ClassSchedule = () => {
     })
 
     useEffect(() => {
-        axios.get('http://localhost:3001/api/schedule').then((response) => {
+        axios.get(`${API_URL}/schedule`).then((response) => {
             setClassSchedule(response.data)
         })
     }, [])

@@ -47,7 +47,7 @@ const SignUpModal = ({isOpen, onClose}) =>{
             email: selectedEmail
         }
 
-        axios.post('http://localhost:3001/api/newUsers', userObject).then((response) => {
+        axios.post(`${import.meta.env.VITE_API_URL}/newUsers`, userObject).then((response) => {
             console.log(response.data)
             onClose()
         })

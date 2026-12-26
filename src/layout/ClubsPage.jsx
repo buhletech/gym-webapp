@@ -5,11 +5,13 @@ import './ClubsPage.css';
 import NavBar from "../components/NavBar.jsx";
 import Footer from "../components/Footer.jsx";
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api'
+
 const ClubsPage = () => {
     const [clubs, setClubs] = useState([])
 
     useEffect(() => {
-        axios.get('http://localhost:3001/api/clubs').then((response) => {
+        axios.get(`${API_URL}/clubs`).then((response) => {
             setClubs(response.data)
         })
     }, [])

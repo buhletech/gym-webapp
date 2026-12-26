@@ -3,6 +3,8 @@ import './Footer.css';
 import {useState} from "react";
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api'
+
 const Footer = () => {
     const [email, setEmail] = useState("");
     const [emails, setEmails] = useState([])
@@ -24,7 +26,7 @@ const Footer = () => {
             email: email
         }
 
-        axios.post('http://localhost:3001/api/emails', emailObject).then(response => {
+        axios.post(`${API_URL}/emails`, emailObject).then(response => {
             setEmails(emails.concat(response.data))
             setEmail('')
             toast('Email has been saved')

@@ -5,6 +5,8 @@ import {useParams} from "react-router-dom";
 import axios from "axios";
 import {useEffect, useState} from "react";
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001/api'
+
 const ClubPageDetails = () => {
     const {club_location} = useParams();
 
@@ -14,7 +16,7 @@ const ClubPageDetails = () => {
     const club = clubs.find(c => c.club_location === club_location);
 
     useEffect(() => {
-        axios.get('http://localhost:3001/api/clubs').then((response) => {
+        axios.get(`${API_URL}/clubs`).then((response) => {
             setClubs(response.data)
         })
     }, [])

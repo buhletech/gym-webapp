@@ -31,7 +31,7 @@ const SignInPage = () => {
             email: selectedEmail
         }
 
-        axios.post('http://localhost:3001/api/signin', userObject)
+        axios.post(`${import.meta.env.VITE_API_URL}/signin`, userObject)
             .then(() => {
                 toast("Sign in successful")
                 navigate('/')
