@@ -1,6 +1,25 @@
 import cors from 'cors'
 import express from 'express'
 import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const defaultDataDir = path.join(__dirname, 'data')
+const dataDir = process.env.DATA_DIR || defaultDataDir
+
+// When a persistent disk is mounted on Render, seed it with the initial JSON files.
+if (dataDir !== defaultDataDir) {
+    fs.mkdirSync(dataDir, { recursive: true })
+    for (const file of fs.readdirSync(defaultDataDir)) {
+        const target = path.join(dataDir, file)
+        if (!fs.existsSync(target)) {
+            fs.copyFileSync(path.join(defaultDataDir, file), target)
+        }
+    }
+}
+
+const dataFile = (name) => path.join(dataDir, name)
 
 const app = express()
 app.use(cors())
@@ -20,7 +39,7 @@ app.post('/api/emails', (req, res) => {
         return res.status(400).json({ error: 'email missing' })
     }
 
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\emailDB.json';
+    const filePath = dataFile('emailDB.json');
 
     const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
@@ -37,7 +56,7 @@ app.post('/api/emails', (req, res) => {
 })
 
 app.get('/api/schedule', (req, res) => {
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\ClassScheduleDB.json';
+    const filePath = dataFile('ClassScheduleDB.json');
 
     const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
@@ -51,7 +70,7 @@ app.post('/api/schedule', (req, res) => {
         return res.status(400).json({ error: 'day or class missing' })
     }
 
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\ClassScheduleDB.json';
+    const filePath = dataFile('ClassScheduleDB.json');
 
     const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
@@ -74,7 +93,7 @@ app.post('/api/schedule', (req, res) => {
 })
 
 app.get('/api/clubs', (req, res) => {
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\clubsDB.json';
+    const filePath = dataFile('clubsDB.json');
 
     const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
@@ -88,7 +107,7 @@ app.post('/api/newUsers', (req, res) => {
         return res.status(400).json({ error: 'first name, last name, contact number, or email missing' })
     }
 
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\newUsers.json';
+    const filePath = dataFile('newUsers.json');
 
     const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
@@ -127,7 +146,7 @@ app.post('/api/signin', (req, res) => {
         return res.status(400).json({ error: 'ID number or email missing' })
     }
 
-    const filePath = 'C:\\Users\\Admin\\Documents\\gym-website\\src\\server\\data\\newUsers.json'
+    const filePath = dataFile('newUsers.json')
     const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'))
 
     const user = data.newUsers.find(u => u.idNo === body.idNo && u.email === body.email)
